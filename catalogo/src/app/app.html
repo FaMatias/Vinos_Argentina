@@ -1,0 +1,88 @@
+<header>
+ <a class="inicio" href="https://famatias.github.io/">← Inicio</a>
+ <p class="kicker">Catálogo y guía · Sin registro · Sin precios inventados</p>
+ <h1>Vinos de Argentina</h1>
+ <p class="sub">Del Malbec de altura al Torrontés de Cafayate: catálogo de bodegas reales, guía para quien empieza y referencias para quien viene del vino español. Sin equivalencias falsas: cada cepa es ella misma.</p>
+ <nav><a href="#catalogo">Catálogo</a><a href="#guia">Guía</a><a href="#regiones">Regiones</a><a href="#maridaje">Maridaje</a><a href="#glosario">Glosario</a></nav>
+</header>
+<section id="catalogo">
+ <h2>Catálogo <span>{{filtrados().length}} vinos</span></h2>
+ <div class="filtros">
+  <input placeholder="Buscá bodega, cepa, región…" [ngModel]="q()" (ngModelChange)="q.set($event)">
+  <select [ngModel]="region()" (ngModelChange)="region.set($event)">@for(r of regiones;track r){<option>{{r}}</option>}</select>
+  <select [ngModel]="varietal()" (ngModelChange)="varietal.set($event)">@for(r of varietales;track r){<option>{{r}}</option>}</select>
+  <select [ngModel]="tipo()" (ngModelChange)="tipo.set($event)">@for(r of tipos;track r){<option>{{r}}</option>}</select>
+  <button (click)="soloFav.set(!soloFav())">{{soloFav()?'★ Favoritos':'☆ Favoritos'}}</button>
+ </div>
+ <div class="grid">
+ @for(v of filtrados();track v.bodega+v.nombre){
+  <article (click)="sel.set(v)">
+   <div class="top"><span class="tipo">{{v.tipo}}</span><button class="fav" (click)="$event.stopPropagation();toggle(v)">{{esFav(v)?'★':'☆'}}</button></div>
+   <h3>{{v.nombre}}</h3><p class="bodega">{{v.bodega}} · {{v.region}}</p>
+   <p>{{v.notas}}</p><p class="meta">Maridaje: {{v.maridaje}} · Servicio: {{v.temp}}</p>
+  </article>
+ } @empty {<p>No hay vinos con esos filtros. Probá aflojar alguno.</p>}
+ </div>
+ @if(sel();as v){<div class="ficha"><button class="cerrar" (click)="sel.set(null)">✕</button>
+  <h3>{{v.nombre}} — {{v.bodega}}</h3>
+  <p><b>Cepa:</b> {{v.varietal}} · <b>Región:</b> {{v.region}} · <b>Tipo:</b> {{v.tipo}}</p>
+  <p>{{v.notas}}</p><p><b>Maridaje:</b> {{v.maridaje}}</p><p><b>Servicio:</b> {{v.temp}}. Abrilo unos minutos antes si es tinto con crianza; no hace falta decantar los jóvenes.</p>
+  <p class="nota">Ficha orientativa de estilo, sin añada, precio ni premios: esos datos cambian y preferimos no inventarlos.</p>
+ </div>}
+</section>
+<section id="guia"><h2>Guía para quien empieza</h2>
+ <h3>Los tipos, en criollo</h3><div class="cols">
+  <article><h4>Tinto</h4><p>Uvas tintas fermentadas con su piel: color y taninos, esa sensación que seca un poco la boca como el té fuerte. En Argentina manda el Malbec.</p></article>
+  <article><h4>Blanco</h4><p>Fresco, cítrico o floral. El Torrontés es la blanca insignia; el Chardonnay de altura, la otra gran carta.</p></article>
+  <article><h4>Rosado</h4><p>Poco tiempo con las pieles: color rosa, frescura de blanco y fruta de tinto. Ideal para picada.</p></article>
+  <article><h4>Espumoso</h4><p>Burbujas de segunda fermentación. Extra Brut es seco; si tomás cava brut, el registro te resultará familiar, sin ser lo mismo.</p></article>
+  <article><h4>Blend o corte</h4><p>Mezcla de cepas buscando equilibrio: Malbec aporta fruta, Cabernet estructura. En España, parecido a un coupage.</p></article>
+  <article><h4>Reserva</h4><p>En Argentina indica crianza según normativa local, con tiempos distintos a España. No compares la palabra, compará el estilo.</p></article>
+ </div>
+ <h3>Varietales y referencias españolas, sin equivalencias falsas</h3><div class="cols">
+  <article><h4>Malbec</h4><p>Ciruela, mora, violeta, tanino redondo. Si te gusta un Rioja crianza amable o un Ribera frutado, el Malbec joven te caerá bien, pero es más frutado y menos terroso.</p></article>
+  <article><h4>Torrontés</h4><p>Blanca aromática argentina: jazmín y durazno, pero seca. Quien disfruta Albariño o Verdejo aromático puede entrar por acá; el Torrontés es más floral.</p></article>
+  <article><h4>Bonarda</h4><p>Segunda tinta del país: jugosa, suave, de mesa. Amabilidad cercana a un tinto joven de Garnacha, sin ser Garnacha.</p></article>
+  <article><h4>Cabernet Sauvignon y Franc</h4><p>Con sol andino: fruta madura y frescura de altura. El Franc del Valle de Uco es la estrella creciente.</p></article>
+  <article><h4>Chardonnay de altura</h4><p>Cítrico y mineral, menos mantecoso. Si te va un Chardonnay fresco de Somontano, probalo.</p></article>
+  <article><h4>Pinot Noir patagónico</h4><p>Delicado, cereza y flores, de clima frío. Para quien busca elegancia, no potencia.</p></article>
+ </div>
+ <h3>Cómo leer una etiqueta argentina</h3>
+ <p><b>Bodega</b> es la casa. <b>Cepa</b> es la uva: si dice Malbec, al menos el 85 % es Malbec por normativa. <b>Región</b> precisa, Valle de Uco, Luján de Cuyo, Cafayate, da más identidad que solo Mendoza. <b>Añada</b>: en el hemisferio sur se cosecha entre febrero y abril. <b>Altura</b> en metros sobre el nivel del mar es el orgullo andino: noches frías, fruta fresca. Y «reserva» no significa lo mismo que en España.</p>
+ <h3>Temperatura y copas</h3>
+ <p>Espumoso 6–8 °C, blanco y rosado 8–12 °C, tinto ligero 14–16 °C, tinto con cuerpo 16–18 °C. «Temperatura ambiente» en verano arruina un tinto: 20 minutos de heladera lo salvan. Copa grande para tintos con crianza, mediana para blancos, tulipán para espumoso. Una buena copa universal sirve para casi todo.</p>
+</section>
+<section id="regiones"><h2>Regiones</h2>
+ <div class="mapa"><svg viewBox="0 0 300 420" role="img" aria-label="Mapa esquemático"><path d="M110 20 L190 35 L205 120 L185 210 L170 300 L150 400 L120 405 L105 300 L90 200 L95 100 Z" fill="#3a1522" stroke="#c9a227"/><circle cx="128" cy="92" r="7" fill="#e8b4c8"/><text x="142" y="96">Salta · Cafayate</text><circle cx="118" cy="150" r="7" fill="#e8b4c8"/><text x="132" y="154">San Juan</text><circle cx="116" cy="178" r="9" fill="#ffd166"/><text x="132" y="182">Mendoza</text><circle cx="128" cy="255" r="7" fill="#e8b4c8"/><text x="142" y="259">Patagonia</text><circle cx="122" cy="320" r="6" fill="#e8b4c8"/><text x="136" y="324">Chubut</text></svg></div>
+ <div class="cols">
+  <article><h4>Mendoza</h4><p>Capital del vino argentino. Luján de Cuyo clásico y redondo; Valle de Uco altura y frescura; Maipú historia y Bonarda.</p></article>
+  <article><h4>Salta y Cafayate</h4><p>Viñedos entre los más altos del mundo. Torrontés aromático y Malbec intenso.</p></article>
+  <article><h4>San Juan</h4><p>Sol y calor: Syrah con cuerpo y vinos generosos.</p></article>
+  <article><h4>Patagonia</h4><p>Río Negro y Neuquén: Pinot Noir de clima frío. Chubut, viñedo extremo austral.</p></article>
+  <article><h4>La Rioja y Catamarca</h4><p>Torrontés riojano y altura del noroeste.</p></article>
+  <article><h4>Córdoba</h4><p>Colonia Caroya y Sierras Chicas: producción chica e historia de inmigrantes friulanos.</p></article>
+ </div>
+</section>
+<section id="maridaje"><h2>Maridaje sin solemnidad</h2><div class="cols">
+  <article><h4>Asado completo</h4><p>Malbec con cuerpo o blend. La grasa pide tanino y fruta: pareja nacional.</p></article>
+  <article><h4>Empanadas</h4><p>Carne: Malbec joven o Bonarda. Salteñas: Torrontés que refresca la especia.</p></article>
+  <article><h4>Choripán y picada</h4><p>Bonarda jugosa o rosado de Malbec bien frío.</p></article>
+  <article><h4>Pastas y pizza</h4><p>Bonarda, Merlot o Malbec sin madera marcada.</p></article>
+  <article><h4>Pescado y mariscos</h4><p>Torrontés, Sauvignon Blanc o espumoso extra brut.</p></article>
+  <article><h4>Quesos</h4><p>Blandos con blanco aromático; curados con Malbec reserva o Cabernet.</p></article>
+ </div></section>
+<section id="glosario"><h2>Glosario mínimo</h2><dl>
+  <dt>Cepa / varietal</dt><dd>La variedad de uva.</dd>
+  <dt>Taninos</dt><dd>Secan la boca; se suavizan con crianza y comida grasa.</dd>
+  <dt>Crianza</dt><dd>Tiempo en barrica y botella.</dd>
+  <dt>Terroir</dt><dd>Suelo, clima, altura y mano humana.</dd>
+  <dt>Altura</dt><dd>Metros sobre el nivel del mar del viñedo.</dd>
+  <dt>Blend / corte</dt><dd>Mezcla de cepas o lotes.</dd>
+  <dt>Extra Brut</dt><dd>Espumoso seco.</dd>
+  <dt>Añada</dt><dd>Año de cosecha.</dd>
+  <dt>Decantar</dt><dd>Airear o separar sedimentos; solo en tintos viejos o cerrados.</dd>
+  <dt>Maridaje</dt><dd>Combinar vino y comida; la regla es que te guste a vos.</dd>
+ </dl>
+ <p class="nota">Proyecto nacido en 2023 mientras estudiaba, con Angular y Spring Boot. Versión 2026: catálogo Angular sin backend. El código histórico sigue en el repositorio. Beber con moderación.</p>
+</section>
+<footer><a href="https://famatias.github.io/">← Volver al inicio</a> · Fabricio Matías Toso</footer>

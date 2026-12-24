@@ -1,0 +1,25 @@
+:host{display:block;background:#160a10;color:#f3e9dc;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header,section,footer{max-width:1080px;margin:auto;padding:28px 20px}
+header{text-align:center;padding-top:48px}
+.inicio{color:#e8b4c8;text-decoration:none}
+.kicker{letter-spacing:.18em;text-transform:uppercase;color:#c9a227;font-size:.8rem}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);margin:.2em 0;color:#fff}
+.sub{max-width:720px;margin:auto;line-height:1.6;color:#d8c7b8}
+nav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+nav a{color:#ffd166;text-decoration:none;border:1px solid #6b3049;padding:8px 16px;border-radius:999px}
+h2{font-size:2rem;border-bottom:1px solid #6b3049;padding-bottom:10px}h2 span{font-size:1rem;color:#c9a227}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select,button{background:#241019;color:#f3e9dc;border:1px solid #6b3049;border-radius:10px;padding:11px;font:inherit}
+input{flex:1;min-width:200px}button{cursor:pointer}
+.grid,.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+article{background:#22101a;border:1px solid #4a2033;border-radius:16px;padding:18px;line-height:1.55}
+.grid article{cursor:pointer}.grid article:hover{border-color:#c9a227}
+.top{display:flex;justify-content:space-between}.tipo{color:#ffd166;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+.fav{background:none;border:none;color:#ffd166;font-size:1.3rem;padding:0}
+.bodega{color:#e8b4c8}.meta{color:#cbb59f;font-size:.92rem}
+.ficha{position:sticky;bottom:16px;background:#2e1420;border:1px solid #c9a227;border-radius:16px;padding:22px;margin-top:20px;line-height:1.6}
+.cerrar{float:right}.nota{color:#cbb59f;font-style:italic}
+.mapa{text-align:center}.mapa svg{max-width:340px;width:100%}.mapa text{fill:#f3e9dc;font-size:14px}
+dl{display:grid;grid-template-columns:180px 1fr;gap:10px 18px;line-height:1.5}dt{color:#ffd166;font-weight:bold}
+footer{text-align:center;color:#cbb59f}footer a{color:#e8b4c8}
+@media(max-width:560px){dl{grid-template-columns:1fr}}
