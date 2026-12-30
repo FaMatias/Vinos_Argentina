@@ -14,9 +14,9 @@ Sin precios, añadas ni premios inventados: las fichas describen estilo de cepa 
 - `docs/` — build de producción servido por GitHub Pages (rama `root`, carpeta `/docs`).
 - Compilar: `cd catalogo && npm install && npx ng build` genera `../docs`.
 
-## Origen (2023)
+## Historia del proyecto
 
-Este proyecto nació en 2023 mientras estudiaba Desarrollo Web: un e-commerce con Angular 14 en `Vinos Argentina Front/` y Spring Boot 2.5 + MySQL en `Vinos Argenina Back/` (con el typo histórico incluido), más la documentación UML en `Documentation/`. Ese código se conserva intacto como historia del aprendizaje; dependía de una API en `localhost:8080`, por eso la versión 2026 funciona sin backend.
+Este proyecto nació en 2023 mientras estudiaba Desarrollo Web: un e-commerce con Angular 14 en `Vinos Argentina Front/` y Spring Boot 2.5 + MySQL en `Vinos Argenina Back/` (con el typo histórico incluido), más la documentación UML en `Documentation/`. Quedó parado un tiempo, como me pasó con varios proyectos de esa época, y en diciembre de 2026 lo retomé, lo actualicé y lo publiqué como el catálogo que se ve hoy. El código original se conserva intacto, tal cual estaba, como historia del aprendizaje; dependía de una API en `localhost:8080`, por eso la versión 2026 funciona sin backend.
 
 ## Autor
 
